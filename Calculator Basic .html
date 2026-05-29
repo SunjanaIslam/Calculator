@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Calculator</title>
+<style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+  }
+
+  body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:black;
+  }
+
+  .calculator{
+    width:310px;   /* আগের থেকে ছোট */
+    background:black;
+    padding:8px;
+    border-radius:20px;
+  }
+.display-box{
+  width:100%;
+  min-height:90px;
+  margin-bottom:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  align-items:flex-end;
+  padding:5px;
+}
+
+#history{
+  color:gray;
+  font-size:20px;
+  margin-bottom:5px;
+  word-break:break-all;
+}
+
+#display{
+  width:100%;
+  border:none;
+  outline:none;
+  background:black;
+  color:white;
+  font-size:38px;
+  text-align:right;
+}
+
+
+ 
+  .buttons{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;   /* gap কমানো হয়েছে */
+    justify-items:center;
+  }
+/* BUTTON SMALLER */
+
+button{
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:50%;
+  background:#2d2d2d;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.equal{
+  background:#d78642;
+  width:52px;
+  height:52px;
+} 
+
+  button:hover{
+    background:#444;
+  }
+
+  .orange{
+    background:#d78642;
+  }
+
+  .orange:hover{
+    background:#ef9955;
+  }
+
+  .gray{
+    color:#bdbdbd;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+<!-- DISPLAY PART CHANGE KORO -->
+
+<div class="display-box">
+
+  <div id="history"></div>
+
+  <input type="text" id="display" readonly>
+
+</div>
+  
+
+  <div class="buttons">
+
+    <!-- Row 1 -->
+    <button class="gray" onclick="appendFunction('sin(')">sin</button>
+    <button class="gray" onclick="appendFunction('cos(')">cos</button>
+    <button class="gray" onclick="appendFunction('tan(')">tan</button>
+    <button class="gray" onclick="toggleMode()" id="modeBtn">rad</button>
+    <button class="gray" onclick="toggleDeg()">deg</button>
+
+    <!-- Row 2 -->
+    <button class="gray" onclick="appendFunction('log(')">log</button>
+    <button class="gray" onclick="appendFunction('ln(')">ln</button>
+    <button class="gray" onclick="appendValue('(')">(</button>
+    <button class="gray" onclick="appendValue(')')">)</button>
+    <button class="gray" onclick="inverse()">inv</button>
+
+    <!-- Row 3 -->
+    <button class="gray" onclick="factorial()">!</button>
+    <button onclick="clearDisplay()">AC</button>
+    <button onclick="appendValue('%')">%</button>
+    <button onclick="backspace()">⌫</button>
+    <button onclick="appendValue('/')" class="orange">÷</button>
+
+    <!-- Row 4 -->
+    <button class="gray" onclick="appendValue('^')">^</button>
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('*')" class="orange">×</button>
+
+    <!-- Row 5 -->
+    <button class="gray" onclick="appendFunction('sqrt(')">√</button>
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('-')" class="orange">−</button>
+
+    <!-- Row 6 -->
+    <button class="gray" onclick="appendValue('3.1416')">π</button>
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('+')" class="orange">+</button>
+
+    <!-- Row 7 -->
+    <button class="gray" onclick="appendValue('2.718')">e</button>
+    <button onclick="appendValue('00')">00</button>
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+   <!--<button onclick="calculate()" class="orange">=</button>--> 
+   <!-- EQUAL BUTTON CHANGE KORO -->
+
+<button onclick="calculate()" class="orange equal">=</button>
+
+  </div>
+
+</div>
+
+<script>
+
+  let display = document.getElementById("display");
+
+  let degree = false;
+
+  function appendValue(value){
+    display.value += value;
+  }
+
+  function appendFunction(func){
+    display.value += func;
+  }
+
+  function clearDisplay(){
+    display.value = "";
+  }
+
+  function backspace(){
+    display.value = display.value.slice(0,-1);
+  }
+
+  function toggleMode(){
+
+    degree = false;
+
+    document.getElementById("modeBtn").style.color = "orange";
+  }
+
+  function toggleDeg(){
+
+    degree = true;
+
+    document.getElementById("modeBtn").style.color = "white";
+  }
+
+  function inverse(){
+
+    try{
+      display.value = 1 / eval(display.value);
+    }
+
+    catch{
+      display.value = "Error";
+    }
+  }
+
+  function factorial(){
+
+    let num = parseInt(display.value);
+
+    if(num < 0){
+      display.value = "Error";
+      return;
+    }
+
+    let result = 1;
+
+    for(let i=1; i<=num; i++){
+      result *= i;
+    }
+
+    display.value = result;
+  }
+
+  function calculate(){
+
+    try{
+
+      let expression = display.value;
+
+      expression = expression.replace(/sqrt\(([^)]+)\)/g,
+      "Math.sqrt($1)");
+
+      expression = expression.replace(/log\(([^)]+)\)/g,
+      "Math.log10($1)");
+
+      expression = expression.replace(/ln\(([^)]+)\)/g,
+      "Math.log($1)");
+
+      expression = expression.replace(/sin\(([^)]+)\)/g,
+      (match,num)=>{
+
+        let value = parseFloat(num);
+
+        if(degree){
+          value = value * Math.PI / 180;
+        }
+
+        return Math.sin(value);
+      });
+
+      expression = expression.replace(/cos\(([^)]+)\)/g,
+      (match,num)=>{
+
+        let value = parseFloat(num);
+
+        if(degree){
+          value = value * Math.PI / 180;
+        }
+
+        return Math.cos(value);
+      });
+
+      expression = expression.replace(/tan\(([^)]+)\)/g,
+      (match,num)=>{
+
+        let value = parseFloat(num);
+
+        if(degree){
+          value = value * Math.PI / 180;
+        }
+
+        return Math.tan(value);
+      });
+
+      expression = expression.replace(/\^/g,"**");
+
+      display.value = eval(expression);
+
+    }
+
+    catch{
+      display.value = "Error";
+    }
+/* JAVASCRIPT E ADD KORO */
+
+let historyText = document.getElementById("history");
+
+function calculate(){
+
+  try{
+
+    let originalExpression = display.value;
+
+    let expression = display.value;
+
+    expression = expression.replace(/sqrt\(([^)]+)\)/g,
+    "Math.sqrt($1)");
+
+    expression = expression.replace(/log\(([^)]+)\)/g,
+    "Math.log10($1)");
+
+    expression = expression.replace(/ln\(([^)]+)\)/g,
+    "Math.log($1)");
+
+    expression = expression.replace(/sin\(([^)]+)\)/g,
+    (match,num)=>{
+
+      let value = parseFloat(num);
+
+      if(degree){
+        value = value * Math.PI / 180;
+      }
+
+      return Math.sin(value);
+    });
+
+    expression = expression.replace(/cos\(([^)]+)\)/g,
+    (match,num)=>{
+
+      let value = parseFloat(num);
+
+      if(degree){
+        value = value * Math.PI / 180;
+      }
+
+      return Math.cos(value);
+    });
+
+    expression = expression.replace(/tan\(([^)]+)\)/g,
+    (match,num)=>{
+
+      let value = parseFloat(num);
+
+      if(degree){
+        value = value * Math.PI / 180;
+      }
+
+      return Math.tan(value);
+    });
+
+    expression = expression.replace(/\^/g,"**");
+
+    let result = eval(expression);
+
+    /* HISTORY SHOW */
+    historyText.innerText = originalExpression;
+
+    /* RESULT NICHE Boro Kore */
+    display.value = result;
+
+  }
+
+  catch{
+    display.value = "Error";
+  }
+
+}
+  }
+
+</script>
+
+</body>
+</html>

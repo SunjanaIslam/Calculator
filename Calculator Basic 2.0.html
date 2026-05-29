@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="flex items-center justify-center h-screen bg-base-200">
+  <div class="card w-80 bg-base-100 shadow-xl">
+    <div class="card-body">
+      <input id="display" type="text" class="input input-bordered w-full mb-4 text-right" readonly>
+      <div class="grid grid-cols-4 gap-2">
+        <button class="btn" onclick="press('7')">7</button>
+        <button class="btn" onclick="press('8')">8</button>
+        <button class="btn" onclick="press('9')">9</button>
+        <button class="btn btn-accent" onclick="press('/')">÷</button>
+
+        <button class="btn" onclick="press('4')">4</button>
+        <button class="btn" onclick="press('5')">5</button>
+        <button class="btn" onclick="press('6')">6</button>
+        <button class="btn btn-accent" onclick="press('*')">×</button>
+
+        <button class="btn" onclick="press('1')">1</button>
+        <button class="btn" onclick="press('2')">2</button>
+        <button class="btn" onclick="press('3')">3</button>
+        <button class="btn btn-accent" onclick="press('-')">−</button>
+
+        <button class="btn" onclick="press('0')">0</button>
+        <button class="btn" onclick="press('.')">.</button>
+        <button class="btn btn-success" onclick="calculate()">=</button>
+        <button class="btn btn-accent" onclick="press('+')">+</button>
+      </div>
+      <button class="btn btn-error mt-4 w-full" onclick="clearDisplay()">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+
+    function press(value) {
+      display.value += value;
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+  </script>
+</body>
+</html>
